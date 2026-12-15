@@ -13,7 +13,7 @@ const description = tr ? 'İngilizce yedi alıştırmada M30, M00, M01 ve Feed H
    <div>
     <p class="ref"><a href={href(routes.tools[locale])}>{tr?'Araçlar':'Tools'}</a> &nbsp; / &nbsp; {tr?'CNC frezeleme':'CNC milling'} &nbsp; / &nbsp; 01</p>
     <h1 class="h1">{title}</h1>
-    <p class="caption">{tr?'İngilizce dersi panelde uygula veya tam simülatörde kendi kodunu yaz.':'Follow the lesson below or write your own program in the full simulator.'}</p>
+    <p class="caption"><a href="https://youtu.be/p7Jj3bH7ZO0" target="_blank" rel="noopener">{tr?'İngilizce dersi YouTube’da izle':'Watch the YouTube lesson'} <span aria-hidden="true">↗</span></a> · M30 vs M00 vs M01 · 10:35</p>
    </div>
    <a target="_blank" rel="noopener" class="btn btn-accent open" href="/cnc-lab/mill/">{tr?'Tam simülatörü aç':'Open full simulator'} <span aria-hidden="true">↗</span></a>
   </div>
@@ -40,7 +40,7 @@ const description = tr ? 'İngilizce yedi alıştırmada M30, M00, M01 ve Feed H
     </div>
     <details id="cnc-help"><summary>Show a hint</summary><p id="cnc-extra"></p></details>
     <div class="pager"><button id="cnc-prev" aria-label="Previous exercise">←</button><button id="cnc-reset">Retry</button><button id="cnc-next">Next exercise →</button></div>
-    <div class="meta"><span>Exercise <b id="cnc-part"></b></span><span>Lesson at <b id="cnc-align"></b></span></div>
+    <div class="meta"><span>Exercise <b id="cnc-part"></b></span><a id="cnc-chapter" href="https://youtu.be/p7Jj3bH7ZO0" target="_blank" rel="noopener">Watch at <b id="cnc-align"></b> <span aria-hidden="true">↗</span></a></div>
    </aside>
   </div>
   <section class="more" lang="en">
@@ -79,7 +79,9 @@ const description = tr ? 'İngilizce yedi alıştırmada M30, M00, M01 ve Feed H
  .stage aside{padding:clamp(1rem,1.45vw,1.55rem);background:white;display:grid;gap:1rem}
  .kicker,.meta,.check strong{font:500 .82rem var(--font-mono)}
  .kicker>span:first-child{color:var(--accent-text);letter-spacing:.1em}.kicker b{color:var(--data)}
- .meta{font-size:.75rem;color:var(--ink-3)}
+ .meta{font-size:.75rem;color:var(--ink-3);flex-wrap:wrap}
+ .caption a,.meta a{color:var(--data);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+ .meta a{display:inline-flex;align-items:center;gap:.32rem;min-height:2rem}
  label{font-size:.88rem;margin-bottom:-.55rem;color:var(--ink-2)}
  select{width:100%;min-width:0;max-width:100%;border-radius:7px;padding:.78rem .55rem;color:var(--ink);font-size:1.05rem;font-weight:650;background:var(--bg);border:1px solid var(--line-strong)}
  .stage aside>*{min-width:0}
@@ -104,4 +106,5 @@ const description = tr ? 'İngilizce yedi alıştırmada M30, M00, M01 ve Feed H
  .stage.wide{display:block}
  @media (max-width:61rem){.stage,.more{grid-template-columns:1fr;gap:1rem}.bar span{font-size:.76rem}.course{width:94%}.stage aside{gap:.8rem}.meta{font-size:.72rem}}
  @media (max-width:42rem){.stage{display:flex;flex-direction:column;gap:.9rem}.view,.stage aside{width:100%}.monitor{aspect-ratio:1/2.44}.stage aside{display:contents}.stage label,.meta{display:none}.stage select,.stage .kicker{order:-4}.stage #cnc-goal{order:-3}.stage .check{order:-2;position:sticky;top:4rem;z-index:4;width:100%;min-height:0;padding:.6rem .75rem;box-shadow:0 3px 7px #17335c18}.check p{margin-top:.15rem}.pager{width:100%}.stage .kicker{width:100%}.intro{margin-bottom:1rem}.stage.wide .view{position:fixed;inset:0;overflow:auto;background:#fff;z-index:44}.stage.wide .bar{position:fixed;bottom:0;background:white;width:100%}}
+ @media (max-width:42rem){.stage .meta{display:flex;width:100%;order:-3}}
 </style>

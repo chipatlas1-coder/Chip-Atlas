@@ -2,13 +2,13 @@
 const $ = name => document.getElementById('cnc-'+name)
 const lab = $('lab')
 const tasks=[
- ['Find work zero',112.22,'Click G54 in N10 and choose TOP. Compare X−32 in N30 with X32 in N50. How far does the tool center travel?','The first 32 mm takes you from X−32 to X0. Measure from the center of the cutter.'],
- ['Run the original',181.9,'Run the original program with N80 empty. Look at the slot from above when the cycle ends.','Keep MEM selected and press CYCLE START once. Wait for END, then press TOP.'],
- ['Enter M30',251.48,'End the run at N80. Enter M30, insert it and run the program. Watch what happens to the second leg.','Choose EDIT. Click N80 and press M, 3, 0, then INSERT. Select MEM and press CYCLE START.'],
- ['Continue after M00',347.78,'Replace M30 with M00. Leave Optional Stop off. Stop at N80 and finish the L with a second press.','Press EDIT and select N80. DELETE clears its word. Type M00, then press INSERT, MEM and CYCLE START. Check the next block.'],
- ['Catch a moving cut',414.31,'Start with M00 already stored. Press FEED HOLD during N50, within 8 mm of X0. Check the remaining distance.','Press CYCLE START. Watch X rise from −32. Aim for zero. If you stop too soon, press CYCLE START again.'],
- ['Test both switch positions',491.72,'Replace M00 with M01. Run with Optional Stop off. Load new stock, switch Optional Stop on and run again.','Enter M01 at N80. The first test should reach N140. The second should wait at N80 with N90 next.'],
- ['Solve the last challenge',566.57,'Keep Optional Stop off. Choose a word at N80 that waits after the first slot, then lets you finish the L with one more press.','An end goes back to the top. An optional stop depends on a switch. Find the word that always waits for the next start.']
+ ['Find work zero',78,'Click G54 in N10 and choose TOP. Compare X−32 in N30 with X32 in N50. How far does the tool center travel?','The first 32 mm takes you from X−32 to X0. Measure from the center of the cutter.'],
+ ['Run the original',130,'Run the original program with N80 empty. Look at the slot from above when the cycle ends.','Keep MEM selected and press CYCLE START once. Wait for END, then press TOP.'],
+ ['Enter M30',195,'End the run at N80. Enter M30, insert it and run the program. Watch what happens to the second leg.','Choose EDIT. Click N80 and press M, 3, 0, then INSERT. Select MEM and press CYCLE START.'],
+ ['Continue after M00',316,'Replace M30 with M00. Leave Optional Stop off. Stop at N80 and finish the L with a second press.','Press EDIT and select N80. DELETE clears its word. Type M00, then press INSERT, MEM and CYCLE START. Check the next block.'],
+ ['Catch a moving cut',397,'Start with M00 already stored. Press FEED HOLD during N50, within 8 mm of X0. Check the remaining distance.','Press CYCLE START. Watch X rise from −32. Aim for zero. If you stop too soon, press CYCLE START again.'],
+ ['Test both switch positions',465,'Replace M00 with M01. Run with Optional Stop off. Load new stock, switch Optional Stop on and run again.','Enter M01 at N80. The first test should reach N140. The second should wait at N80 with N90 next.'],
+ ['Solve the last challenge',547,'Keep Optional Stop off. Choose a word at N80 that waits after the first slot, then lets you finish the L with one more press.','An end goes back to the top. An optional stop depends on a switch. Find the word that always waits for the next start.']
 ]
 const done = new Set()
 let index = -1, live, answered = false, passed = false, timer
@@ -39,7 +39,11 @@ function exercise(k) {
  $('next').textContent=k===6?'Back to start':'Next exercise →'
  $('prev').disabled=k===0
  $('part').textContent=String(k+1).padStart(2,'0')+' / 07'
- $('align').textContent=Math.floor(tasks[k][1]/60)+':'+String(Math.floor(tasks[k][1]%60)).padStart(2,'0')
+ const seconds=tasks[k][1]
+ const time=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+ $('align').textContent=time
+ $('chapter').search='?t='+seconds
+ $('chapter').setAttribute('aria-label','Watch '+title+' on YouTube at '+time+' (opens in a new tab)')
  lab.title='Stop Lab · '+title
  feedback('LOADING','Preparing the simulator…')
  clearTimeout(timer)
