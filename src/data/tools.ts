@@ -138,7 +138,13 @@ export const tools: Tool[] = [
     },
   },
   T(49, 'Chip thinning (radial and axial)', 'Talaş inceltme (radyal ve eksenel)', 'simulator', 2, 2),
-  T(50, 'G-code simulator (write, see the toolpath)', 'G-kodu simülatörü (yaz, takım yolunu gör)', 'simulator', 9, 2),
+  {
+    ...T(50, 'CNC G-code simulator', 'CNC G-kodu simülatörü', 'simulator', 9, 2, 'live', 'cnc'),
+    blurb: {
+      en: 'Mill an L-shaped slot in 3D. Try M30, M00 and M01 in seven exercises, or write your own milling program.',
+      tr: '3B ortamda L biçimli bir kanal işle. İngilizce yedi alıştırmada M30, M00 ve M01’i dene veya kendi freze programını yaz.',
+    },
+  },
   T(51, 'Canned cycle animations (G81–G89, G70–G76)', 'Sabit çevrim animasyonları (G81–G89, G70–G76)', 'simulator', 9, 2),
   T(52, 'Iron–carbon diagram', 'Demir-karbon diyagramı', 'simulator', 6, 3),
   T(53, 'Surface texture filtering (λc)', 'Yüzey dokusu filtreleme (λc)', 'simulator', 10, 2),

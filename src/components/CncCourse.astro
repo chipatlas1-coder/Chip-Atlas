@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro'
+import { routes, href, type Locale } from '../i18n'
+interface Props { locale: Locale }
+const { locale } = Astro.props
+const tr = locale === 'tr'
+const title = tr ? 'CNC G-kodu simülatörü' : 'CNC G-code simulator'
+const description = tr ? 'İngilizce yedi alıştırmada M30, M00, M01 ve Feed Hold komutlarını 3B frezede dene. Kendi programını yazmak için tam simülatörü aç.' : 'Practice M30, M00, M01 and Feed Hold on a 3D mill. Try seven guided exercises or open the full editor to write and simulate your own program.'
+---
+<Base locale={locale} path={routes.cnc[locale]} altPath={routes.cnc[tr?'en':'tr']} title={title} description={description}>
+ <article class="course">
+  <div class="intro">
+   <div>
+    <p class="ref"><a href={href(routes.tools[locale])}>{tr?'Araçlar':'Tools'}</a> &nbsp; / &nbsp; {tr?'CNC frezeleme':'CNC milling'} &nbsp; / &nbsp; 01</p>
+    <h1 class="h1">{title}</h1>
+    <p class="caption">{tr?'İngilizce dersi panelde uygula veya tam simülatörde kendi kodunu yaz.':'Follow the lesson below or write your own program in the full simulator.'}</p>
+   </div>
+   <a target="_blank" rel="noopener" class="btn btn-accent open" href="/cnc-lab/mill/">{tr?'Tam simülatörü aç':'Open full simulator'} <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="stage" id="cnc-stage" lang="en">
+   <div class="view">
+    <div class="monitor">
+     <iframe id="cnc-lab" title="Stop Lab · FANUC-style training panel" allowfullscreen></iframe>
+     <noscript>Enable JavaScript to run the simulator.</noscript>
+    </div>
+    <div class="bar">
+     <button id="cnc-enlarge" type="button">Expand panel</button>
+     <span>Program O0101 &nbsp;·&nbsp; Units in mm</span>
+    </div>
+   </div>
+   <aside>
+    <div class="kicker"><span>STOP LAB</span><span><b id="cnc-score">0 / 7</b> passed</span></div>
+    <label for="cnc-select">Choose an exercise</label>
+    <select id="cnc-select" aria-label="Choose an exercise"><option>01 &nbsp; Find work zero</option></select>
+    <p id="cnc-goal">Find G54 and follow the first tool movement.</p>
+    <div class="check" id="cnc-box" aria-live="polite">
+     <strong id="cnc-stat">LOADING</strong>
+     <p id="cnc-hint">Preparing the simulator…</p>
+     <div id="cnc-answers" hidden></div>
+    </div>
+    <details id="cnc-help"><summary>Show a hint</summary><p id="cnc-extra"></p></details>
+    <div class="pager"><button id="cnc-prev" aria-label="Previous exercise">←</button><button id="cnc-reset">Retry</button><button id="cnc-next">Next exercise →</button></div>
+    <div class="meta"><span>Exercise <b id="cnc-part"></b></span><span>Lesson at <b id="cnc-align"></b></span></div>
+   </aside>
+  </div>
+  <section class="more" lang="en">
+   <div>
+    <h2>What changes at N80?</h2>
+    <p>Compare a complete L-shaped cut with a single straight slot. Start with <a href="?exercise=2">the original program</a>. Then <a href="?exercise=3">enter M30</a> and check the last block. The program pointer and the cutter position tell you different things.</p>
+    <p>In Stop Lab you can edit the N80 slot. For a blank editor, more examples and toolpath controls, use the <a href="/cnc-lab/mill/" target="_blank" rel="noopener">full simulator</a> on a larger screen.</p>
+   </div>
+   <div class="help">
+    <details><summary>How do I enter a code?</summary><p>With the simulated cycle stopped, choose EDIT and click N80. Use DELETE to clear a stored word. Press the keys one at a time, then INSERT. Switch to MEM and press CYCLE START.</p></details>
+    <details><summary>Panel and keyboard shortcuts</summary><p>Click a word to see its meaning. Select TOP for the XY plane or drag in 3D to rotate. Focus the panel, then press E for EDIT, Enter for INSERT, V for MEM, Space for start or hold and F for a new blank.</p></details>
+    <details><summary>Reading the control</summary><p>M30 ends this run. M00 waits every time. M01 waits only if Optional Stop is on. Feed Hold can pause an unfinished move. Actual reset behavior depends on the controller and machine builder.</p><p>Compare the mill references for <a href="https://www.haascnc.com/service/codes-settings.type%3Dmcode.machine%3Dmill.value%3Dm30.html">M30</a> and <a href="https://www.haascnc.com/service/codes-settings.type%3Dmcode.machine%3Dmill.value%3Dm00.html">M00</a>.</p></details>
+   </div>
+  </section>
+  <p class="notice">{tr?'Eğitim için hazırlanmış sadeleştirilmiş bir FANUC tipi paneldir. Gerçek tezgâhta kullanmayın. Feed Hold sırasında iş mili dönmeye devam edebilir.':'Training simulation only. This simplified FANUC-style panel uses a prepared setup. Keep these examples in the simulator. Feed Hold can leave the spindle turning.'}</p>
+ </article>
+ <script>
+  import '../lib/cnc-course.js'
+ </script>
+</Base>
+<style>
+ .course{width:min(94%,98rem);margin:auto;padding:clamp(1.25rem,2.5vw,3rem) 0 3rem}
+ .intro,.kicker,.bar,.pager,.meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+ .intro{flex-wrap:wrap;margin-bottom:1.5rem;gap:1rem}
+ .intro h1{margin:.45rem 0;font-size:clamp(2rem,3vw,3rem)}
+ .caption,.bar,.meta,.help p,.more p{color:var(--ink-2)}
+ .open{gap:1.3em}
+ .stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(19rem,24vw,25rem);gap:1.2rem;align-items:start;scroll-margin-top:5rem}
+ .view{min-width:0}
+ .monitor,.stage aside{overflow:hidden;border:1px solid var(--line-strong);border-radius:13px}
+ .monitor{position:relative;aspect-ratio:16/9;background:#031020}
+ iframe{position:absolute;inset:0;display:block;border:none;width:100%;height:100%;background:#031020}
+ iframe:fullscreen{height:100vh;width:100vw}
+ .bar{font-size:.86rem;padding:.6rem 0;flex-wrap:wrap}
+ .bar button{color:var(--data);font-weight:650;padding:.35rem 0}
+ .stage aside{padding:clamp(1rem,1.45vw,1.55rem);background:white;display:grid;gap:1rem}
+ .kicker,.meta,.check strong{font:500 .82rem var(--font-mono)}
+ .kicker>span:first-child{color:var(--accent-text);letter-spacing:.1em}.kicker b{color:var(--data)}
+ .meta{font-size:.75rem;color:var(--ink-3)}
+ label{font-size:.88rem;margin-bottom:-.55rem;color:var(--ink-2)}
+ select{width:100%;min-width:0;max-width:100%;border-radius:7px;padding:.78rem .55rem;color:var(--ink);font-size:1.05rem;font-weight:650;background:var(--bg);border:1px solid var(--line-strong)}
+ .stage aside>*{min-width:0}
+ .stage p{font-size:1rem;line-height:1.46}
+ .check{background:#edf4ff;border-left:4px solid #2a6fd6;border-radius:5px;padding:.86rem 1rem;min-height:7rem}
+ .check strong{color:#174f9f}
+ .check p{margin-top:.4rem;font-size:.94rem}
+ .check.good{border-color:#198475;background:#e9f8f3}
+ .check.good strong{color:#056457}
+ .check div:not([hidden]){display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.78rem}
+ .check :global(button),.pager button{border:1px solid var(--line-strong);border-radius:7px;padding:.61rem .73rem;font-size:.9rem;font-weight:650;background:white}
+ button,summary,select{cursor:pointer}button:disabled{cursor:default;opacity:.4}
+ .pager button:last-child{background:#174f9f;color:white;flex:1;border-color:#174f9f}
+ .check :global(button:hover),.pager button:enabled:hover{background:#193d71;color:white}
+ summary{font-weight:600}details p{padding:.6rem 0}
+ .more{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;border-top:1px solid var(--line-strong);margin-top:2rem;padding-top:1.7rem}
+ .more h2{font-size:1.6rem;letter-spacing:-.025em;font-weight:650;margin-bottom:.75rem}
+ .more p{line-height:1.62;margin-bottom:.7rem}
+ .more a,.ref a{color:var(--data);text-decoration:underline;text-underline-offset:3px}
+ .help details{padding:1rem .2rem;border-bottom:1px solid var(--line)}
+ .notice{max-width:100%;border-left:3px solid var(--accent);padding-left:1rem;color:var(--ink-2);font-size:.91rem;margin-top:1.6rem}
+ .stage.wide{display:block}
+ @media (max-width:61rem){.stage,.more{grid-template-columns:1fr;gap:1rem}.bar span{font-size:.76rem}.course{width:94%}.stage aside{gap:.8rem}.meta{font-size:.72rem}}
+ @media (max-width:42rem){.stage{display:flex;flex-direction:column;gap:.9rem}.view,.stage aside{width:100%}.monitor{aspect-ratio:1/2.44}.stage aside{display:contents}.stage label,.meta{display:none}.stage select,.stage .kicker{order:-4}.stage #cnc-goal{order:-3}.stage .check{order:-2;position:sticky;top:4rem;z-index:4;width:100%;min-height:0;padding:.6rem .75rem;box-shadow:0 3px 7px #17335c18}.check p{margin-top:.15rem}.pager{width:100%}.stage .kicker{width:100%}.intro{margin-bottom:1rem}.stage.wide .view{position:fixed;inset:0;overflow:auto;background:#fff;z-index:44}.stage.wide .bar{position:fixed;bottom:0;background:white;width:100%}}
+</style>

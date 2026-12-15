@@ -5,6 +5,7 @@ export const locales: Locale[] = ['en', 'tr'];
 export const routes = {
   home: { en: '/', tr: '/tr/' },
   tools: { en: '/tools/', tr: '/tr/araclar/' },
+  cnc: { en: '/cnc/', tr: '/tr/cnc/' },
   decoder: { en: '/tools/insert-code-decoder/', tr: '/tr/araclar/uc-kodu-cozucu/' },
   holder: { en: '/tools/toolholder-code-decoder/', tr: '/tr/araclar/tutucu-kodu-cozucu/' },
   roughness: { en: '/tools/theoretical-roughness/', tr: '/tr/araclar/teorik-puruzluluk/' },
